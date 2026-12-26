@@ -6,12 +6,12 @@ plugins {
 
 android {
   namespace = "com.fileflow.studio"
-  compileSdk { version = release(37) { minorApiLevel = 0 } }
+  compileSdk = 36
 
   defaultConfig {
     applicationId = "com.fileflow.studio"
     minSdk = 24
-    targetSdk = 37
+    targetSdk = 36
     versionCode = 1
     versionName = "1.0.0"
 

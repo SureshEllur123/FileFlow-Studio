@@ -91,16 +91,6 @@ class AiModelSystemTest {
             ),
         )
         assertModel(
-            id = "realesrgan-x4plus-anime",
-            expectedNativeScale = 4,
-            expectedTotalBytes = 8973790L,
-            expectedRecommended = false,
-            expectedFiles = listOf(
-                Triple("realesrgan-x4plus-anime.param", 30290L, "2b8fb6e0ae4d2d85704ca08c119a2f5ea40add4f2ecd512eb7f4cd44b6127ed4"),
-                Triple("realesrgan-x4plus-anime.bin", 8943500L, "fe01c269cfd10cdef8e018ab66ebe750cf79c7af4d1f9c16c737e1295229bacc"),
-            ),
-        )
-        assertModel(
             id = "realesr-animevideov3-x4",
             expectedNativeScale = 4,
             expectedTotalBytes = 1250445L,
@@ -112,7 +102,6 @@ class AiModelSystemTest {
         )
 
         assertEquals("33.5 MB", formatDecimalMb(33540549L))
-        assertEquals("9.0 MB", formatDecimalMb(8973790L))
         assertEquals("1.3 MB", formatDecimalMb(1250541L))
         assertEquals("1.3 MB", formatDecimalMb(1250445L))
     }

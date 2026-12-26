@@ -15,12 +15,18 @@
       "displayTitle": "Photo Upscaler (4x)",
       "version": "v0.2.5.0",
       "description": "Best general photo quality (4x native). Supports optional clearly-labelled '4x model, save at 2x size' downscaled export.",
-      "usageNote": "General photos · 4x native model (optional save at 2x)",
+      "usageNote": "General photos \u00b7 4x native model (optional save at 2x)",
       "category": "upscaling",
       "isRecommended": true,
       "nativeScale": 4,
-      "supportedScales": [2, 4],
-      "supportedAbis": ["arm64-v8a", "armeabi-v7a"],
+      "supportedScales": [
+        2,
+        4
+      ],
+      "supportedAbis": [
+        "arm64-v8a",
+        "armeabi-v7a"
+      ],
       "minRamMb": 3000,
       "minStorageMb": 160,
       "engineType": "ncnn-vulkan",
@@ -30,7 +36,10 @@
       "provenanceUrl": "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesrgan-ncnn-vulkan-20220424-ubuntu.zip",
       "provenanceSha256": "e5aa6eb131234b87c0c51f82b89390f5e3e642b7b70f2b9bbe95b6a285a40c96",
       "provenanceSizeBytes": 46931474,
-      "requiredFiles": ["realesrgan-x4plus.param", "realesrgan-x4plus.bin"],
+      "requiredFiles": [
+        "realesrgan-x4plus.param",
+        "realesrgan-x4plus.bin"
+      ],
       "files": [
         {
           "name": "realesrgan-x4plus.param",
@@ -53,12 +62,17 @@
       "displayTitle": "Lightweight 2x (Anime/Video)",
       "version": "v0.2.5.0",
       "description": "True native 2x model. Very fast and compact (1.3 MB), tuned primarily for anime, illustrations, and video frames.",
-      "usageNote": "Anime / video-oriented · true native 2x",
+      "usageNote": "Anime / video-oriented \u00b7 true native 2x",
       "category": "upscaling",
       "isRecommended": false,
       "nativeScale": 2,
-      "supportedScales": [2],
-      "supportedAbis": ["arm64-v8a", "armeabi-v7a"],
+      "supportedScales": [
+        2
+      ],
+      "supportedAbis": [
+        "arm64-v8a",
+        "armeabi-v7a"
+      ],
       "minRamMb": 2000,
       "minStorageMb": 64,
       "engineType": "ncnn-vulkan",
@@ -68,7 +82,10 @@
       "provenanceUrl": "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesrgan-ncnn-vulkan-20220424-ubuntu.zip",
       "provenanceSha256": "e5aa6eb131234b87c0c51f82b89390f5e3e642b7b70f2b9bbe95b6a285a40c96",
       "provenanceSizeBytes": 46931474,
-      "requiredFiles": ["realesr-animevideov3-x2.param", "realesr-animevideov3-x2.bin"],
+      "requiredFiles": [
+        "realesr-animevideov3-x2.param",
+        "realesr-animevideov3-x2.bin"
+      ],
       "files": [
         {
           "name": "realesr-animevideov3-x2.param",
@@ -86,55 +103,23 @@
       "configured": true
     },
     {
-      "id": "realesrgan-x4plus-anime",
-      "name": "Real-ESRGAN x4plus Anime",
-      "displayTitle": "Anime Upscaler (4x)",
-      "version": "v0.2.5.0",
-      "description": "High-quality 4x model tuned specifically for anime, line art, and digital illustrations.",
-      "usageNote": "Anime / illustrations · 4x native model",
-      "category": "upscaling",
-      "isRecommended": false,
-      "nativeScale": 4,
-      "supportedScales": [2, 4],
-      "supportedAbis": ["arm64-v8a", "armeabi-v7a"],
-      "minRamMb": 2500,
-      "minStorageMb": 100,
-      "engineType": "ncnn-vulkan",
-      "downloadSizeBytes": 8973790,
-      "installedSizeBytes": 8973790,
-      "license": "BSD-3-Clause",
-      "provenanceUrl": "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesrgan-ncnn-vulkan-20220424-ubuntu.zip",
-      "provenanceSha256": "e5aa6eb131234b87c0c51f82b89390f5e3e642b7b70f2b9bbe95b6a285a40c96",
-      "provenanceSizeBytes": 46931474,
-      "requiredFiles": ["realesrgan-x4plus-anime.param", "realesrgan-x4plus-anime.bin"],
-      "files": [
-        {
-          "name": "realesrgan-x4plus-anime.param",
-          "url": "https://huggingface.co/edgetools/realesrgan/resolve/main/realesrgan-x4plus-anime.param",
-          "sizeBytes": 30290,
-          "sha256": "2b8fb6e0ae4d2d85704ca08c119a2f5ea40add4f2ecd512eb7f4cd44b6127ed4"
-        },
-        {
-          "name": "realesrgan-x4plus-anime.bin",
-          "url": "https://huggingface.co/edgetools/realesrgan/resolve/main/realesrgan-x4plus-anime.bin",
-          "sizeBytes": 8943500,
-          "sha256": "fe01c269cfd10cdef8e018ab66ebe750cf79c7af4d1f9c16c737e1295229bacc"
-        }
-      ],
-      "configured": true
-    },
-    {
       "id": "realesr-animevideov3-x4",
       "name": "Real-ESR AnimeVideoV3 x4",
       "displayTitle": "Lightweight 4x (Anime/Video)",
       "version": "v0.2.5.0",
       "description": "Fast, compact 4x model (1.3 MB) suited for anime, graphics, and video frames on lower-RAM devices.",
-      "usageNote": "Anime / video-oriented · lightweight 4x",
+      "usageNote": "Anime / video-oriented \u00b7 lightweight 4x",
       "category": "upscaling",
       "isRecommended": false,
       "nativeScale": 4,
-      "supportedScales": [2, 4],
-      "supportedAbis": ["arm64-v8a", "armeabi-v7a"],
+      "supportedScales": [
+        2,
+        4
+      ],
+      "supportedAbis": [
+        "arm64-v8a",
+        "armeabi-v7a"
+      ],
       "minRamMb": 2000,
       "minStorageMb": 64,
       "engineType": "ncnn-vulkan",
@@ -144,7 +129,10 @@
       "provenanceUrl": "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesrgan-ncnn-vulkan-20220424-ubuntu.zip",
       "provenanceSha256": "e5aa6eb131234b87c0c51f82b89390f5e3e642b7b70f2b9bbe95b6a285a40c96",
       "provenanceSizeBytes": 46931474,
-      "requiredFiles": ["realesr-animevideov3-x4.param", "realesr-animevideov3-x4.bin"],
+      "requiredFiles": [
+        "realesr-animevideov3-x4.param",
+        "realesr-animevideov3-x4.bin"
+      ],
       "files": [
         {
           "name": "realesr-animevideov3-x4.param",
