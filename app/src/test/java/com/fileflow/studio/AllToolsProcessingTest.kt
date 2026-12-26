@@ -104,7 +104,7 @@ class AllToolsProcessingTest {
     @Test
     fun `pdf merge and split process picked local pdfs`() = runTest {
         val app = ApplicationProvider.getApplicationContext<FileFlowApp>()
-        val pdf = PdfProcessor(app, app.container.storage)
+        val pdf = app.container.pdfProcessor
         val a = makePdf(app, "a.pdf", 2)
         val b = makePdf(app, "b.pdf", 3)
 
