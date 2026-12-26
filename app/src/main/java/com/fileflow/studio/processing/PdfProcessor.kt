@@ -12,7 +12,6 @@ import android.net.Uri
 import android.os.ParcelFileDescriptor
 import com.fileflow.studio.data.model.OutputFile
 import com.fileflow.studio.data.model.ProcessedOutput
-import com.tom_roush.pdfbox.multipdf.PDFMergerUtility
 import com.tom_roush.pdfbox.pdmodel.PDDocument
 import com.tom_roush.pdfbox.pdmodel.PDPage
 import com.tom_roush.pdfbox.pdmodel.PDPageContentStream
@@ -57,10 +56,12 @@ class PdfProcessor(
 
     fun validatePdf(file: File): Int {
         if (!file.exists() || file.length() == 0L) error("Generated PDF file is empty.")
-        ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY).use { pfd ->
-            PdfRenderer(pfd).use { renderer ->
-                return renderer.pageCount
+        try {
+            ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY).use { pfd ->
+                PdfRenderer(pfd).use { renderer -> return renderer.pageCount }
             }
+        } catch (e: Exception) {
+            PDDocument.load(file).use { return it.numberOfPages }
         }
     }
 
@@ -99,20 +100,24 @@ class PdfProcessor(
         require(inputs.size >= 2) { "Select at least 2 PDF files to merge." }
         val temps = mutableListOf<File>()
         try {
-            val merger = PDFMergerUtility()
             val totalIn = inputs.sumOf { it.second.second }
             inputs.forEachIndexed { idx, (uri, meta) ->
                 coroutineContext.ensureActive()
                 onProgress(idx.toFloat() / (inputs.size + 1), "Staging ${meta.first}…")
-                val f = storage.copyUriToTempFile(uri, "m_$idx", "pdf")
-                temps.add(f)
-                merger.addSource(f)
+                temps.add(storage.copyUriToTempFile(uri, "m_$idx", "pdf"))
             }
             val cleanName = if (outputName.endsWith(".pdf", true)) outputName else "$outputName.pdf"
             val outFile = storage.createOutputFile(cleanName)
-            merger.destinationFileName = outFile.absolutePath
             onProgress(0.8f, "Merging ${inputs.size} PDFs locally…")
-            merger.mergeDocuments(null)
+            // Manual page import: PDFMergerUtility hits IoUtils methods missing on some runtimes.
+            PDDocument().use { merged ->
+                temps.forEach { f ->
+                    PDDocument.load(f).use { src ->
+                        src.pages.forEach { page -> merged.importPage(page) }
+                    }
+                }
+                merged.save(outFile)
+            }
             val pages = validatePdf(outFile)
             onProgress(1f, "Done")
             ProcessedOutput(
