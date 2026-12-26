@@ -33,7 +33,7 @@ class AiModelSystemTest {
     fun `asset model manifest contains exact verified Real-ESRGAN v0_2_5_0 urls sizes and sha256 hashes`() {
         val context = ApplicationProvider.getApplicationContext<FileFlowApp>()
         val models = AiModelManifestLoader.loadFromAssets(context)
-        assertEquals(4, models.size)
+        assertEquals(3, models.size)
 
         val base = "https://huggingface.co/edgetools/realesrgan/resolve/main/"
         val expectedProvenanceUrl = "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesrgan-ncnn-vulkan-20220424-ubuntu.zip"
