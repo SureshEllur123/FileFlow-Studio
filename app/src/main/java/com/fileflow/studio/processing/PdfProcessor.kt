@@ -60,7 +60,7 @@ class PdfProcessor(
             ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY).use { pfd ->
                 PdfRenderer(pfd).use { renderer -> return renderer.pageCount }
             }
-        } catch (e: Exception) {
+        } catch (e: Throwable) { // PdfRenderer can throw LinkageError under Robolectric; PDFBox fallback
             PDDocument.load(file).use { return it.numberOfPages }
         }
     }
