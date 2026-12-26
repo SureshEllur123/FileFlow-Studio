@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">FileFlow Studio</string>
+    <string name="offline_badge">100% OFFLINE · LOCAL</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_tools">Tools</string>
+    <string name="nav_history">History</string>
+    <string name="nav_settings">Settings</string>
+    <string name="search_tools_hint">Search PDF, image, convert, scan…</string>
+    <string name="no_internet_notice">No internet permission requested. All processing stays on your device.</string>
+    <string name="camera_permission_rationale">Camera access is used only on-device to capture documents for local scanning.</string>
+    <string name="fidelity_notice_title">Offline conversion fidelity notice</string>
+    <string name="optional_model_unavailable">Optional offline pack is not installed. Import a compatible pack in Settings.</string>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "name": "FileFlow Studio",
+  "description": "Lightweight 100% offline Android utility for PDF tools, image processing, document conversion, and CameraX scanning.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
