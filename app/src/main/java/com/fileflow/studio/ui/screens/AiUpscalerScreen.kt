@@ -686,17 +686,22 @@ private fun InstalledUpscalerWorkspace(
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         if (uri != null) {
             scope.launch {
-                val info = viewModel.inspectInputs(listOf(uri)).firstOrNull()
-                selectedFile = info
-                if (info != null) {
-                    val decoded = withContext(Dispatchers.IO) {
-                        val opts = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-                        context.contentResolver.openInputStream(info.uri)?.use { BitmapFactory.decodeStream(it, null, opts) }
-                        imgWidth = opts.outWidth
-                        imgHeight = opts.outHeight
-                        viewModel.container.imageProcessor.decodeSampledBitmap(info.uri, 640)
+                runCatching {
+                    val info = viewModel.inspectInputs(listOf(uri)).firstOrNull()
+                    selectedFile = info
+                    if (info != null) {
+                        val decoded = withContext(Dispatchers.IO) {
+                            val dims = viewModel.container.imageProcessor.getImageDimensions(info.uri)
+                            imgWidth = dims?.first ?: 0
+                            imgHeight = dims?.second ?: 0
+                            viewModel.container.imageProcessor.decodeSampledBitmap(info.uri, 640)
+                        }
+                        previewBitmap = decoded
                     }
-                    previewBitmap = decoded
+                }.onFailure {
+                    selectedFile = null
+                    previewBitmap = null
+                    viewModel.showMessage(it.message ?: "Could not read the selected image. Please pick it again.")
                 }
             }
         }

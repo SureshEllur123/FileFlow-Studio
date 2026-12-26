@@ -71,11 +71,25 @@ class ImageProcessor(
      * Memory-safe two-pass image decoder respecting EXIF orientation.
      * Caps longest edge to [maxDimension] to keep 4GB RAM devices safe.
      */
+    private fun <T> withImageStream(uri: Uri, block: (java.io.InputStream) -> T): T {
+        if (uri.scheme == "file") {
+            val f = File(uri.path ?: error("Invalid local image path."))
+            if (!f.exists()) error("Selected image is no longer available. Please pick it again.")
+            return f.inputStream().use(block)
+        }
+        val stream = runCatching { context.contentResolver.openInputStream(uri) }.getOrNull()
+            ?: runCatching {
+                context.contentResolver.openFileDescriptor(uri, "r")?.let {
+                    android.os.ParcelFileDescriptor.AutoCloseInputStream(it)
+                }
+            }.getOrNull()
+            ?: error("Cannot read image stream. Please pick the image again.")
+        return stream.use(block)
+    }
+
     fun decodeSampledBitmap(uri: Uri, maxDimension: Int = 2560): Bitmap {
         val boundsOpts = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-        context.contentResolver.openInputStream(uri)?.use {
-            BitmapFactory.decodeStream(it, null, boundsOpts)
-        } ?: error("Cannot read image stream.")
+        withImageStream(uri) { BitmapFactory.decodeStream(it, null, boundsOpts) }
         if (boundsOpts.outWidth <= 0 || boundsOpts.outHeight <= 0) {
             error("Selected file is not a valid image.")
         }
@@ -85,9 +99,8 @@ class ImageProcessor(
             inSampleSize = sample
             inPreferredConfig = Bitmap.Config.ARGB_8888
         }
-        val decoded = context.contentResolver.openInputStream(uri)?.use {
-            BitmapFactory.decodeStream(it, null, decodeOpts)
-        } ?: error("Failed to decode image.")
+        val decoded = withImageStream(uri) { BitmapFactory.decodeStream(it, null, decodeOpts) }
+            ?: error("Failed to decode image.")
 
         val rotation = readExifRotation(uri)
         return if (rotation != 0f) {
@@ -118,9 +131,7 @@ class ImageProcessor(
 
     fun getImageDimensions(uri: Uri): Pair<Int, Int>? = runCatching {
         val opts = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-        context.contentResolver.openInputStream(uri)?.use {
-            BitmapFactory.decodeStream(it, null, opts)
-        }
+        withImageStream(uri) { BitmapFactory.decodeStream(it, null, opts) }
         if (opts.outWidth > 0 && opts.outHeight > 0) opts.outWidth to opts.outHeight else null
     }.getOrNull()
 
@@ -134,7 +145,7 @@ class ImageProcessor(
     }
 
     private fun readExifRotation(uri: Uri): Float = runCatching {
-        context.contentResolver.openInputStream(uri)?.use { stream ->
+        withImageStream(uri) { stream ->
             val exif = ExifInterface(stream)
             when (exif.getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL)) {
                 ExifInterface.ORIENTATION_ROTATE_90 -> 90f

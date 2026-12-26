@@ -16,6 +16,20 @@ import java.util.UUID
 
 class FileStorageManager(private val context: Context) {
 
+    /** Open any picked URI: local file, content stream, or file descriptor fallback. */
+    fun openUriInput(uri: Uri): java.io.InputStream? {
+        if (uri.scheme == "file") {
+            val f = File(uri.path ?: return null)
+            return if (f.exists()) f.inputStream() else null
+        }
+        return runCatching { context.contentResolver.openInputStream(uri) }.getOrNull()
+            ?: runCatching {
+                context.contentResolver.openFileDescriptor(uri, "r")?.let {
+                    android.os.ParcelFileDescriptor.AutoCloseInputStream(it)
+                }
+            }.getOrNull()
+    }
+
     val tempDir: File
         get() = File(context.cacheDir, "ff_temp").apply { mkdirs() }
 
@@ -59,19 +73,19 @@ class FileStorageManager(private val context: Context) {
             val meta = queryInputMetadata(uri)
             val ext = meta.displayName.substringAfterLast('.', defaultExt).lowercase()
             val dest = createTempFile(prefix, ext)
-            context.contentResolver.openInputStream(uri)?.use { input ->
+            openUriInput(uri)?.use { input ->
                 FileOutputStream(dest).use { output ->
                     input.copyTo(output, bufferSize = 32 * 1024)
                 }
-            } ?: error("Unable to open selected file locally.")
+            } ?: error("Unable to open selected file locally. Please pick it again.")
             dest
         }
 
     fun copyUriToTempFileSync(uri: Uri, prefix: String = "pdf_q", ext: String = "pdf"): File {
         val dest = createTempFile(prefix, ext)
-        context.contentResolver.openInputStream(uri)?.use { input ->
+        openUriInput(uri)?.use { input ->
             FileOutputStream(dest).use { output -> input.copyTo(output, bufferSize = 32 * 1024) }
-        } ?: error("Unable to open selected file locally.")
+        } ?: error("Unable to open selected file locally. Please pick it again.")
         return dest
     }
 

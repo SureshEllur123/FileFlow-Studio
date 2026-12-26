@@ -224,8 +224,21 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    /**
+     * Copy every picked file into app-private cache immediately, while the
+     * picker URI grant is definitely alive. Photo-picker / SAF grants are
+     * temporary and were expiring before processing ran, causing
+     * "Cannot read image stream" in every tool. Tools then read a local file.
+     */
     suspend fun inspectInputs(uris: List<Uri>): List<LocalInputFile> =
-        uris.map { storage.queryInputMetadata(it) }
+        uris.map { uri ->
+            val meta = storage.queryInputMetadata(uri)
+            runCatching {
+                val ext = meta.displayName.substringAfterLast('.', "bin").lowercase()
+                val local = storage.copyUriToTempFile(uri, "picked", ext)
+                meta.copy(uri = Uri.fromFile(local), sizeBytes = if (meta.sizeBytes > 0) meta.sizeBytes else local.length())
+            }.getOrDefault(meta)
+        }
 
     fun saveOutputToSaf(output: OutputFile, destinationUri: Uri) {
         viewModelScope.launch {
